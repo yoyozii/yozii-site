@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AirJam Gesture Instrument / 蔡沅希</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="project-page airjam-page" data-project="airjam">
+    <header class="site-shell nav">
+      <a class="brand" href="../index.html#build-log">
+        <span class="brand-mark">y</span><span>返回 Build Log</span>
+      </a>
+      <nav class="nav-links" aria-label="项目导航">
+        <a class="is-active" href="./airjam.html">AirJam</a>
+        <a href="./hotel-control.html">Hotel Control</a>
+        <a href="./fingpt-credit.html">FinGPT</a>
+        <a href="./yolo-edge.html">YOLO Edge</a>
+        <a href="./industry-data.html">Industry Data</a>
+      </nav>
+    </header>
+
+    <main class="site-shell airjam-detail">
+      <section class="airjam-hero" aria-labelledby="airjam-title">
+        <div class="airjam-copy">
+          <p class="eyebrow">2026 / Shared Project / Gesture Music</p>
+          <h1 id="airjam-title">AirJam Gesture Instrument</h1>
+          <p>
+            我和队友共同完成的手势乐器项目。它把摄像头识别到的手部动作转译成声音事件，让身体动作成为一种可以演奏、可以反馈、也可以被现场感知的界面。
+          </p>
+          <div class="focus-stack">
+            <span>Gesture</span><span>Music</span><span>YOLO</span><span>HandLandmarks</span><span>WebSocket</span>
+          </div>
+        </div>
+
+        <div class="airjam-poster-card" aria-label="AirJam 海报视频">
+          <video src="../assets/airjam-poster.mp4" autoplay muted loop playsinline></video>
+          <span class="doodle doodle-note">♪</span>
+          <span class="doodle doodle-star">✦</span>
+          <span class="doodle doodle-guitar">gtr</span>
+        </div>
+      </section>
+
+      <section class="airjam-showcase" aria-label="AirJam 项目展示">
+        <article class="airjam-product-card">
+          <div class="video-label">Product view</div>
+          <video src="../assets/airjam-product.mp4" autoplay muted loop playsinline></video>
+        </article>
+
+        <article class="airjam-text-card">
+          <h2>从手势到声音</h2>
+          <p>
+            AirJam 的重点不是“识别到了一个手势”这么简单，而是把连续、抖动、容易误触的视觉信号整理成稳定事件，再把事件映射到不同乐器和声音反馈里。
+          </p>
+          <p>
+            我喜欢这个项目的原因是，它很像一条小型工程链路：人做动作，模型理解动作，系统转发事件，界面和声音一起回应。
+          </p>
+        </article>
+      </section>
+
+      <section class="airjam-code-board" aria-label="代码背景板">
+        <div>
+          <p class="eyebrow">Signal sketch</p>
+          <h2>gesture -> state -> sound</h2>
+        </div>
+        <pre><code>const gestureMap = {
+  open:  { instrument: "Synth Pad", event: "stretch" },
+  pinch: { instrument: "Piano", event: "note" },
+  fist:  { instrument: "Drum", event: "hit" },
+};
+
+function routeGesture(signal) {
+  const stable = debounce(signal.landmarks);
+  const event = gestureMap[stable.label];
+  socket.send({ type: "airjam:event", ...event });
+}</code></pre>
+      </section>
+
+      <section class="detail-grid airjam-notes" aria-label="项目详述">
+        <article>
+          <h2>问题</h2>
+          <p>如何让不稳定的手部视觉信号变成可演奏的音频事件，并且让用户立刻知道系统理解了什么？</p>
+        </article>
+        <article>
+          <h2>我的负责</h2>
+          <p>作为共同项目成员，我关注手势、声音和界面反馈之间的关系，也参与把项目表达成可体验的交互原型。</p>
+        </article>
+        <article>
+          <h2>怎么做</h2>
+          <p>把系统拆成视觉识别、手势状态、事件路由和声音触发几层，用清晰的状态反馈降低误触和理解成本。</p>
+        </article>
+        <article>
+          <h2>结果</h2>
+          <p>AirJam 成为一个可以被观看、操作和感知的 AI 交互小系统，而不是只停留在模型识别结果里。</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

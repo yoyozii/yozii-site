@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinGPT Synthetic Credit Risk Data / 蔡沅希</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="project-page fingpt-page" data-project="fingpt-credit">
+    <header class="site-shell nav">
+      <a class="brand" href="../index.html#build-log">
+        <span class="brand-mark">y</span><span>返回 Build Log</span>
+      </a>
+      <nav class="nav-links" aria-label="项目导航">
+        <a href="./airjam.html">AirJam</a>
+        <a href="./hotel-control.html">Hotel Control</a>
+        <a class="is-active" href="./fingpt-credit.html">FinGPT</a>
+        <a href="./yolo-edge.html">YOLO Edge</a>
+        <a href="./industry-data.html">Industry Data</a>
+      </nav>
+    </header>
+
+    <main class="site-shell fingpt-detail">
+      <section class="fingpt-hero" aria-labelledby="fingpt-title">
+        <div class="fingpt-copy">
+          <p class="eyebrow">2024 / First Author / Credit Risk</p>
+          <h1 id="fingpt-title">FinGPT Synthetic Credit Risk Data</h1>
+          <p>
+            这篇论文讨论一个很现实的问题：金融机构很难拿到足够多、足够平衡的信贷违约样本。我的做法是用 FinGPT 生成合成信贷数据，再把它和传统机器学习模型放在同一套实验框架里比较。
+          </p>
+          <div class="focus-stack">
+            <span>FinGPT</span><span>Australian Credit</span><span>German Credit</span><span>Random Forest</span><span>KNN</span>
+          </div>
+        </div>
+
+        <aside class="paper-card" aria-label="论文摘要卡">
+          <div class="paper-card__pin">paper</div>
+          <p class="eyebrow">Overcoming Data Limitations</p>
+          <h2>credit risk + synthetic data</h2>
+          <p>
+            论文把原始数据、FinGPT 生成数据和机器学习模型连接起来，重点观察在训练数据有限时，合成数据是否能提升模型的准确率、召回率、精确率和 F1。
+          </p>
+          <div class="paper-card__marks">
+            <span>CSV</span><span>LLM</span><span>F1</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="fingpt-flow-section" aria-labelledby="flow-title">
+        <div class="section-header">
+          <h2 id="flow-title">论文流程图</h2>
+          <p>
+            按照论文中的 Fig. 1 重画：左侧是数据集构建与传统机器学习实验，右上是 FinGPT 生成/评估路径，最后回到结果分析。
+          </p>
+        </div>
+
+        <div class="fingpt-flow" aria-label="FinGPT 信贷风险评估流程">
+          <div class="flow-lane flow-lane--dataset">Dataset construction</div>
+          <div class="flow-lane flow-lane--llm">LLM experiment</div>
+          <div class="flow-lane flow-lane--ml">ML experiment</div>
+
+          <div class="flow-node node-data-1">original dataset</div>
+          <div class="flow-node node-data-2">Data Collection</div>
+          <div class="flow-node node-data-3">Data preprocessing</div>
+          <div class="flow-node node-split">Splitting the Dataset</div>
+          <div class="flow-node node-train">Training set<br />(10%, 20%, 30%)</div>
+          <div class="flow-node node-test">Test set</div>
+          <div class="flow-node node-select">model selection</div>
+          <div class="flow-node node-rf">Random Forest</div>
+          <div class="flow-node node-dt">Decision Tree</div>
+          <div class="flow-node node-knn">KNN</div>
+          <div class="flow-node node-eval">Evaluation</div>
+          <div class="flow-node node-gen">FinGPT Generate</div>
+          <div class="flow-node node-llm-eval">Model Evaluation</div>
+          <div class="flow-node node-result">result analysis</div>
+
+          <svg class="flow-lines" viewBox="0 0 1000 640" aria-hidden="true">
+            <path d="M190 52 L190 112 L190 172 L190 235" />
+            <path d="M190 278 L120 360 L120 470 L300 470" />
+            <path d="M190 278 L300 360 L300 470" />
+            <path d="M360 470 L480 404 L598 404" />
+            <path d="M360 470 L480 470 L598 470" />
+            <path d="M360 470 L480 536 L598 536" />
+            <path d="M702 470 L790 470 L790 300 L602 300" />
+            <path d="M300 360 L602 300" />
+            <path d="M690 86 L690 220" />
+            <path d="M690 250 L690 470" />
+            <path d="M770 300 L900 300" />
+          </svg>
+        </div>
+      </section>
+
+      <section class="fingpt-results" aria-labelledby="results-title">
+        <div class="results-copy">
+          <p class="eyebrow">Results from the paper</p>
+          <h2 id="results-title">合成数据带来的变化</h2>
+          <p>
+            论文的结果显示，Random Forest 在原始数据和 FinGPT 生成数据上都表现最好。使用 FinGPT 生成数据后，30% 训练比例下 Random Forest 的 Accuracy 从 0.8654 提升到 0.8903，F1 Score 从 0.8504 提升到 0.8713。
+          </p>
+        </div>
+        <div class="metric-cards">
+          <article>
+            <span>Best model</span>
+            <strong>Random Forest</strong>
+          </article>
+          <article>
+            <span>Accuracy</span>
+            <strong>0.8903</strong>
+          </article>
+          <article>
+            <span>F1 Score</span>
+            <strong>0.8713</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="fingpt-table-card" aria-label="实验结果表">
+        <div>
+          <p class="eyebrow">30% training split</p>
+          <h2>Original vs FinGPT-generated</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Accuracy</th>
+              <th>Recall</th>
+              <th>Precision</th>
+              <th>F1 Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Original data</td>
+              <td>0.8654</td>
+              <td>0.8662</td>
+              <td>0.8354</td>
+              <td>0.8504</td>
+            </tr>
+            <tr>
+              <td>FinGPT generated data</td>
+              <td>0.8903</td>
+              <td>0.8850</td>
+              <td>0.8584</td>
+              <td>0.8713</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="detail-grid fingpt-notes" aria-label="项目详述">
+        <article>
+          <h2>问题</h2>
+          <p>信贷风险评估里的真实金融数据难获取，违约样本少且类别不平衡，会削弱模型对少数类风险的识别能力。</p>
+        </article>
+        <article>
+          <h2>我的负责</h2>
+          <p>我作为第一作者完成论文选题、实验流程设计、合成数据方案、模型对比和论文写作。</p>
+        </article>
+        <article>
+          <h2>怎么做</h2>
+          <p>把 Australian Credit 和 German Credit 数据集作为实验基础，比较 Random Forest、Decision Tree 和 KNN 在原始数据与 FinGPT 生成数据上的表现。</p>
+        </article>
+        <article>
+          <h2>结果</h2>
+          <p>FinGPT 生成数据在关键指标上提升了 Random Forest 表现，说明合成数据有机会缓解小样本金融场景中的数据限制。</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

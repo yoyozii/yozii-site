@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOLOv5 Tunnel Face Detection / 蔡沅希</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="project-page yolo-page" data-project="yolo-edge">
+    <header class="site-shell nav">
+      <a class="brand" href="../index.html#build-log">
+        <span class="brand-mark">y</span><span>返回 Build Log</span>
+      </a>
+      <nav class="nav-links" aria-label="项目导航">
+        <a href="./airjam.html">AirJam</a>
+        <a href="./hotel-control.html">Hotel Control</a>
+        <a href="./fingpt-credit.html">FinGPT</a>
+        <a class="is-active" href="./yolo-edge.html">YOLO Edge</a>
+        <a href="./industry-data.html">Industry Data</a>
+      </nav>
+    </header>
+
+    <main class="site-shell yolo-detail">
+      <section class="yolo-hero" aria-labelledby="yolo-title">
+        <div class="yolo-copy">
+          <p class="eyebrow">2024 / Computer Vision Internship / YOLOv5</p>
+          <h1 id="yolo-title">YOLOv5 Tunnel Face Detection</h1>
+          <p>
+            这个实习项目不是泛泛的图像识别，而是围绕隧道掌子面目标检测做数据整理、训练调参和结果验证。文件夹里的训练记录显示，最终版本 exp19-zzm3.0 在 50 个 epoch 后达到 mAP@0.5 0.9947。
+          </p>
+          <div class="focus-stack">
+            <span>YOLOv5</span><span>Data Cleaning</span><span>Bounding Box</span><span>PyTorch</span><span>Evaluation</span>
+          </div>
+        </div>
+
+        <figure class="yolo-hero-image">
+          <img src="../assets/yolo-predictions.jpg" alt="YOLOv5 隧道掌子面检测预测图" />
+          <figcaption>val_batch0_pred.jpg / detection result</figcaption>
+          <span class="doodle yolo-doodle-box">bbox</span>
+          <span class="doodle yolo-doodle-score">0.9</span>
+        </figure>
+      </section>
+
+      <section class="metric-strip" aria-label="YOLO 最终指标">
+        <article><span>Precision</span><strong>0.9863</strong></article>
+        <article><span>Recall</span><strong>1.0000</strong></article>
+        <article><span>mAP@0.5</span><strong>0.9947</strong></article>
+        <article><span>mAP@0.5:0.95</span><strong>0.8124</strong></article>
+      </section>
+
+      <section class="yolo-gallery" aria-label="训练结果图表">
+        <figure class="media-card media-card--wide">
+          <div class="video-label">Training curves</div>
+          <img src="../assets/yolo-results.png" alt="YOLOv5 训练曲线与指标曲线" />
+          <figcaption>loss 下降、precision/recall 上升，训练后期 mAP@0.5 接近 1。</figcaption>
+        </figure>
+        <figure class="media-card">
+          <div class="video-label">Confusion matrix</div>
+          <img src="../assets/yolo-confusion.png" alt="YOLOv5 混淆矩阵" />
+          <figcaption>目标类别 zzm 与 background 的分类效果检查。</figcaption>
+        </figure>
+        <figure class="media-card">
+          <div class="video-label">Training batch</div>
+          <img src="../assets/yolo-train-batch.jpg" alt="YOLOv5 训练 batch 图像" />
+          <figcaption>训练样本中有明显的掌子面边界框标注。</figcaption>
+        </figure>
+      </section>
+
+      <section class="yolo-code-board" aria-label="训练配置说明">
+        <div>
+          <p class="eyebrow">Pipeline sketch</p>
+          <h2>image -> label -> train -> validate</h2>
+        </div>
+        <pre><code>python train.py \
+  --img 640 \
+  --batch 16 \
+  --epochs 50 \
+  --data tunnel_face.yaml \
+  --weights yolov5s.pt
+
+# exp19-zzm3.0 final metrics
+precision = 0.9863
+recall = 1.0000
+map50 = 0.9947</code></pre>
+      </section>
+
+      <section class="detail-grid yolo-notes" aria-label="项目详述">
+        <article>
+          <h2>问题</h2>
+          <p>现场图像光照、角度和背景差异大，模型需要识别隧道掌子面区域，并把不稳定图像整理成可训练数据。</p>
+        </article>
+        <article>
+          <h2>我的负责</h2>
+          <p>我参与数据清洗、标注转换、训练参数调整、预测结果检查和训练日志整理。</p>
+        </article>
+        <article>
+          <h2>怎么做</h2>
+          <p>围绕 YOLOv5 训练流程，反复查看 train batch、validation prediction、confusion matrix 和 results.csv。</p>
+        </article>
+        <article>
+          <h2>结果</h2>
+          <p>最终版本在验证集上取得 precision 0.9863、recall 1.0、mAP@0.5 0.9947，形成可展示的检测结果。</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

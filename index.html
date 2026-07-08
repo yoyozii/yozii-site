@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="蔡沅希的个人网站：一个浅色的 AI Systems Builder 作品站，包含 AirJam 交互台和项目详情页。"
+    />
+    <title>蔡沅希 / AI Systems Builder</title>
+    <script>
+      if (window.location.hash) document.documentElement.classList.add("skip-opening");
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="home-page">
+    <div class="opening" aria-hidden="true">
+      <div class="opening-mark">
+        <figure class="opening-photo">
+          <img src="./assets/yozii-photo.jpg" alt="" />
+        </figure>
+        <div class="opening-tags" aria-hidden="true">
+          <span>同济大学</span>
+          <span>自动化</span>
+          <span>算法实习</span>
+          <span>AI agent 算法</span>
+          <span>校园博主</span>
+          <span>硬件设计</span>
+        </div>
+        <div class="opening-name">
+          <span class="opening-char opening-left">沅</span>
+          <span class="opening-yozii">yozii</span>
+          <span class="opening-char opening-right">希</span>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-shell nav">
+      <a class="brand" href="#top" aria-label="回到首页">
+        <span class="brand-name">蔡沅希</span>
+        <span class="brand-subtitle">/ AI Systems Builder</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#studio">Gesture Lab</a>
+        <a href="#build-log">Build Log</a>
+        <a href="#about">About</a>
+        <a href="mailto:2252253@tongji.edu.cn">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="site-shell hero" id="studio">
+        <div class="hero-title-block">
+          <p class="eyebrow">Build &gt; Talk / Personal Work #001</p>
+          <h1>有想法，也略懂点技术</h1>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-intro">
+            <p class="hero-copy">
+              hi，我是蔡沅希。同济大学电子信息工程学院自动化专业，我关心文字感、表达欲和工程系统之间的奇妙交界：
+              一个想法如何穿过数据、控制协议、嵌入式设备和交互界面，最后变成能被真实使用、能被调试、能被感知的东西。
+            </p>
+            <div class="identity-lines" aria-label="身份切片">
+              <p><span>文科 -&gt; 工科</span> 有文学素养的硬核理工女？</p>
+              <p><span>自媒体博主 ++ 算法实习生</span> 无人认领的新赛道？</p>
+            </div>
+            <div class="hero-facts" aria-label="教育背景">
+              <div>
+                <span>Education</span>
+                <strong>同济大学 电子与信息工程学院 自动化专业</strong>
+              </div>
+              <div>
+                <span>Path</span>
+                <strong>从文科表达走向工程建造</strong>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <a class="button button--primary" href="#build-log">看 Build Log</a>
+              <a class="button" href="mailto:2252253@tongji.edu.cn">2252253@tongji.edu.cn</a>
+            </div>
+          </div>
+
+          <div class="stage" data-stage>
+            <div class="stage-top">
+              <div>
+                <span class="signal-label">Gesture signal</span>
+                <strong class="signal-name" data-signal>Open Palm</strong>
+              </div>
+              <div class="instrument-chip" data-instrument>Synth Pad</div>
+            </div>
+
+            <div class="hand-visual" aria-hidden="true">
+              <div class="stage-gradient"></div>
+              <div class="palm"></div>
+              <div class="wave" data-wave></div>
+            </div>
+
+            <p class="readout" data-readout>
+              Open Palm stretches into Synth Pad: the system turns a gesture signal into an audio event.
+            </p>
+
+            <div class="gesture-pad" aria-label="AirJam 手势演奏台">
+              <button type="button" data-gesture="pinch">Pinch</button>
+              <button type="button" data-gesture="fist">Fist</button>
+              <button type="button" data-gesture="open" aria-pressed="true">Open</button>
+              <button type="button" data-gesture="point">Point</button>
+              <button type="button" data-gesture="two">Two</button>
+              <button type="button" data-gesture="route">Route</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-shell section" aria-labelledby="focus-title">
+        <div class="section-header">
+          <h2 id="focus-title">当前信号</h2>
+          <p>
+            点击上面的手势，页面会像一个轻量版 AirJam 控制台一样，把动作映射到乐器、系统说明和一个相关项目。
+          </p>
+        </div>
+        <div class="focus-panel">
+          <div class="signal-doodles" data-signal-doodles aria-hidden="true"></div>
+          <div class="focus-panel__meta">
+            <p class="eyebrow" data-focus-meta>2026 / Interaction System</p>
+            <h3 data-focus-title>AirJam Gesture Instrument</h3>
+          </div>
+          <div>
+            <p data-focus-summary>
+              我和队友共同完成的手势乐器项目：把摄像头识别到的手部动作变成可演奏、可反馈的声音交互。
+            </p>
+            <div class="focus-stack" data-focus-stack>
+              <span>Python</span><span>YOLO</span><span>HandLandmarks</span><span>WebSocket</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-shell section" id="build-log">
+        <div class="section-header">
+          <h2>Build Log #001</h2>
+          <p>
+            一些已经落地过的项目切片：有能被操作的交互原型，也有跑在硬件、数据、模型和行业判断里的小系统。
+          </p>
+        </div>
+        <div class="build-grid" data-project-grid></div>
+      </section>
+
+      <section class="site-shell section" id="about">
+        <div class="section-header">
+          <h2>我在想什么</h2>
+          <p>
+            我想做的不是冷冰冰的模型展示，而是让算法有温度：它能理解人的表达，回应真实场景，也能在硬件、数据和界面之间形成清楚的反馈。
+          </p>
+        </div>
+        <div class="warm-algo-card" aria-label="让算法有温度">
+          <div>
+            <p class="eyebrow">Warm Algorithms</p>
+            <h3>让算法有温度</h3>
+          </div>
+          <p>
+            我喜欢把抽象能力落到具体体验里：语音能控制真实设备，手势能变成声音，数据能解释风险，视觉模型能看懂现场。
+          </p>
+          <div class="warm-doodles" aria-hidden="true">
+            <span>input</span>
+            <span>feedback</span>
+            <span>human</span>
+          </div>
+        </div>
+        <div class="about-band">
+          <article class="about-cell">
+            <h3>有人的输入</h3>
+            <p>
+              我关心用户怎么说、怎么点、怎么动，也关心系统有没有把这些输入听明白。
+            </p>
+          </article>
+          <article class="about-cell">
+            <h3>有现场反馈</h3>
+            <p>
+              从 ESP32-S3 到 AirJam，再到 YOLO 检测，我更在意结果能不能被看到、听到、控制和验证。
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-shell footer">
+      <span>蔡沅希 / 同济大学自动化 / Design builds 2026</span>
+      <a href="mailto:2252253@tongji.edu.cn">2252253@tongji.edu.cn</a>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

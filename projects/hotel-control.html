@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multilingual Hotel Device Control / 蔡沅希</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="project-page hotel-page" data-project="hotel-control">
+    <header class="site-shell nav">
+      <a class="brand" href="../index.html#build-log">
+        <span class="brand-mark">y</span><span>返回 Build Log</span>
+      </a>
+      <nav class="nav-links" aria-label="项目导航">
+        <a href="./airjam.html">AirJam</a>
+        <a class="is-active" href="./hotel-control.html">Hotel Control</a>
+        <a href="./fingpt-credit.html">FinGPT</a>
+        <a href="./yolo-edge.html">YOLO Edge</a>
+        <a href="./industry-data.html">Industry Data</a>
+      </nav>
+    </header>
+
+    <main class="site-shell hotel-detail">
+      <section class="hotel-hero" aria-labelledby="hotel-title">
+        <div class="hotel-copy">
+          <p class="eyebrow">2026 / Embedded AI / Voice Control</p>
+          <h1 id="hotel-title">Multilingual Hotel Device Control</h1>
+          <p>
+            这是一个基于 ESP32-S3 的多语言语音控制酒店设备系统。它把中英文语音指令、MCP 协议、MQTT、传感器和执行器接在一起，让“大模型理解”真的落到灯光、烟雾、温湿度和设备动作里。
+          </p>
+          <div class="focus-stack">
+            <span>ESP32-S3</span><span>MCP</span><span>MQTT</span><span>OLED</span><span>Aliyun</span>
+          </div>
+        </div>
+
+        <div class="hotel-defense-card" aria-label="答辩视频">
+          <video src="../assets/hotel-defense.mp4" controls playsinline></video>
+          <span class="doodle hotel-doodle-voice">voice</span>
+          <span class="doodle hotel-doodle-cloud">☁</span>
+          <span class="doodle hotel-doodle-chip">chip</span>
+        </div>
+      </section>
+
+      <section class="hotel-showcase" aria-label="产品介绍">
+        <article class="hotel-product-card hotel-product-poster">
+          <div class="video-label">Product demo</div>
+          <img src="../assets/hotel-product-cover.png" alt="Multilingual Hotel Device Control 产品介绍视频封面" />
+          <p class="poster-note">公开版先放产品介绍视频封面；原始视频体积较大，后续压缩后可替换为可播放版本。</p>
+        </article>
+        <article class="hotel-text-card">
+          <h2>从一句话到设备动作</h2>
+          <p>
+            这套系统把语音、传感器、执行器和云端数据整理成一个闭环：用户说出需求，模型解析意图，协议把指令转给设备，界面再把结果反馈回来。
+          </p>
+          <p>
+            我负责软件端，编写传感器与执行器控制代码，完成 OLED 显示、阿里云数据上传，以及微信小程序/网页控制界面的接入。
+          </p>
+        </article>
+      </section>
+
+      <section class="hotel-code-board" aria-label="代码背景板">
+        <div>
+          <p class="eyebrow">Control sketch</p>
+          <h2>voice -> intent -> device</h2>
+        </div>
+        <pre><code>const deviceMap = {
+  light: "LIGHT_RELAY",
+  smoke: "SMOKE_SENSOR",
+  temp: "DHT_SENSOR",
+};
+
+async function handleVoiceIntent(intent) {
+  const command = mapIntentToDevice(intent, deviceMap);
+  await mqtt.publish("hotel/device/control", command);
+  oled.render(command.status);
+  aliyun.upload(command.telemetry);
+}</code></pre>
+      </section>
+
+      <section class="detail-grid hotel-notes" aria-label="项目详述">
+        <article>
+          <h2>问题</h2>
+          <p>酒店设备控制不只是语音识别，还要让设备状态、云端数据和现场反馈保持一致。</p>
+        </article>
+        <article>
+          <h2>我的负责</h2>
+          <p>我负责软件端，完成传感器、执行器、OLED、云端上传和控制界面的关键接入。</p>
+        </article>
+        <article>
+          <h2>怎么做</h2>
+          <p>通过 MCP 与 MQTT 桥接模型和硬件，把中英文语音意图转成明确的设备控制指令。</p>
+        </article>
+        <article>
+          <h2>结果</h2>
+          <p>系统形成了一个可演示的智能酒店设备控制闭环，让 AI 从回答问题进入真实设备操作。</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
